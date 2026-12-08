@@ -65,8 +65,9 @@ button,input{font:inherit;color:inherit}
 .rules{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .rules span{border:2px solid var(--line);padding:6px 12px;font:600 15px/1.2 'Big Shoulders Text',sans-serif;background:var(--card)}
 .stack{position:relative;display:grid;place-items:center;padding:10px 0;perspective:1400px}
-.stack .tcard{transform:rotate(2.5deg);max-width:380px;transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}
-.stack .tcard:hover{transform:rotate(-1deg) translate(-6px,-8px);box-shadow:16px 16px 0 #1b2440}
+.stack .tcard{transform:rotate(2.5deg);max-width:380px;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.stack .tcard:hover{transform:rotate(-1deg) translate(-6px,-8px)}
+.stack .tcard:hover::before{transform:translate(16px,16px)}
 .stack::before{content:"";position:absolute;width:min(360px,86%);height:88%;background:var(--stk,var(--navy));border:4px solid var(--line);transform:rotate(-5deg);opacity:.95;transition:background .5s;background-image:repeating-linear-gradient(135deg,transparent 0 22px,color-mix(in srgb,var(--stk2,#c29a3f) 35%,transparent) 22px 30px)}
 .stack .tcard.flipOut{animation:flipOut .24s cubic-bezier(.55,0,.8,.4) forwards}.stack .tcard.flipIn{animation:flipIn .32s cubic-bezier(.2,.6,.35,1)}
 @keyframes flipOut{from{transform:rotate(2.5deg) rotateY(0)}to{transform:rotate(2.5deg) rotateY(90deg)}}@keyframes flipIn{from{transform:rotate(2.5deg) rotateY(-90deg)}to{transform:rotate(2.5deg) rotateY(0)}}
@@ -196,7 +197,10 @@ button,input{font:inherit;color:inherit}
 </div></section>
 
 <style>
-.tcard{--tc1:#1d428a;--tc2:#ffc72c;width:100%;max-width:420px;background:#fbf5e6;color:#1b2440;border:6px solid #1b2440;box-shadow:10px 10px 0 #1b2440;position:relative;font-family:'Libre Franklin',sans-serif}
+.tcard{--tc1:#1d428a;--tc2:#ffc72c;width:100%;max-width:420px;background:none;color:#1b2440;border:6px solid #1b2440;position:relative;isolation:isolate;font-family:'Libre Franklin',sans-serif}
+/* Offset shadow drawn as a solid layer under the whole card, so no light seam shows at the border on rotated cards */
+.tcard::after{content:"";position:absolute;inset:0;background:#fbf5e6;z-index:-1;pointer-events:none}
+.tcard::before{content:"";position:absolute;inset:-6px;background:#1b2440;transform:translate(10px,10px);z-index:-2;pointer-events:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .tcard .tc-in{border:2px solid var(--red);margin:8px;padding:12px 14px 14px;background:linear-gradient(#fbf5e6,#f3e9d2)}
 .tc-top{display:flex;justify-content:space-between;align-items:center;font:700 11px/1 'Big Shoulders Text',sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .tc-top b{display:inline-block;font:400 19px/1 Graduate,serif;letter-spacing:.05em;color:#b23a2c;cursor:default}
