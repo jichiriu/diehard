@@ -34,7 +34,7 @@ Drag-and-drop (Netlify Drop) uploads the page but **not** the functions, so the 
 1. **Flag review key.** In Site configuration, open Environment variables and add `FLAGS_KEY` with any long random string. Redeploy. Flagged answers are then at
    `https://YOUR-DOMAIN/api/flags?key=YOUR_FLAGS_KEY`
 2. **Custom domain.** In Domain management, choose Add a domain and follow the DNS steps. Netlify adds HTTPS on its own.
-3. **Link previews.** Once the domain is final, change `content="/thumb.png"` in `public/index.html` to the full URL (`https://YOUR-DOMAIN/thumb.png`). Some apps, like iMessage and X, only show the preview image with a full URL.
+3. **Link previews.** Once the domain is final, already set to https://diehard.gg/thumb.png in `public/index.html`.
 
 ## API
 
