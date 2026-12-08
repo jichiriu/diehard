@@ -418,7 +418,7 @@ function route(){
 }
 
 /* ---------- home ---------- */
-{const HEADS=["How well do you <em>really</em> know your team?","Prove you're not a <em>bandwagon</em>.","Think you're a <em>real</em> fan of your team?","Only real ones know the <em>15th man</em>."];
+{const HEADS=["How well do you <em>really</em> know your team?","Prove<br>you're not a<br><em>bandwagon</em>.","Think you're a <em>real</em> fan of your team?","Only real ones know the <em>15th man</em>."];
  const h=document.querySelector("#heroH span");let hi=Math.floor(Math.random()*HEADS.length);h.innerHTML=HEADS[hi];
  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!still)setInterval(()=>{if($("v-home").hidden)return;h.classList.add("fade");setTimeout(()=>{hi=(hi+1)%HEADS.length;h.innerHTML=HEADS[hi];h.classList.remove("fade")},350)},5000)}
