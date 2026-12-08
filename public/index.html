@@ -56,7 +56,7 @@ button,input{font:inherit;color:inherit}
 <header class="top"><div class="wrap"><a class="mark" href="#">DIEHARD</a><nav><a href="#">Play</a></nav></div></header>
 
 <style>
-.hero{padding:clamp(28px,4vw,52px) 0 8px}
+.hero{padding:clamp(32px,4.5vw,60px) 0 clamp(24px,3vw,40px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(46px,8vw,96px);color:var(--ink);min-height:3.15em;display:flex;align-items:flex-start}
 .hero h1 span{display:block;transition:opacity .35s,transform .35s}.hero h1 span.fade{opacity:0;transform:translateY(10px)}
@@ -555,7 +555,7 @@ function cardHTML(r,opts={}){
  const next=()=>{ni=(ni+1)%SAMPLES.length;const c=box.firstElementChild;if(still||!c||c.matches(":hover"))return paint(true);const toss=Math.random()<.5;c.classList.add(toss?"tossOut":"flipOut");setTimeout(()=>paint(toss?"dealIn":"flipIn"),toss?250:230)};
  /* On desktop, size the card so it spans from the headline to the rules row. */
  const fit=()=>{const c=box.firstElementChild,col=document.querySelector(".hero .wrap>div:first-child");if(!c||!col)return;stk.style.removeProperty("--cz");if(innerWidth<=820)return;
-  const want=col.getBoundingClientRect().height,have=c.getBoundingClientRect().height+6;stk.style.setProperty("--cz",Math.max(.6,Math.min(1,want/have)).toFixed(3))};
+  const want=col.getBoundingClientRect().height*1.16,have=c.getBoundingClientRect().height+6;stk.style.setProperty("--cz",Math.max(.6,Math.min(1,want/have)).toFixed(3))};
  paint(true);fit();addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);
  setInterval(()=>{if($("v-home").hidden||document.hidden)return;next()},2600)}
 
