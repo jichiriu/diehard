@@ -368,6 +368,10 @@ const SLOTS=["mc","op","mc","dp","op","mc","op","dp","op","dp"];
 function pickNext(){
  const type=SLOTS[S.i],used=new Set(S.qs.map(q=>q.id));
  const pool=S.all.filter(q=>q.type==type&&!used.has(q.id));
+ /* Even short-tenure fans get 1-2 easy franchise-history questions from before their window. */
+ const histSlots=!S.minY?[]:(S.tenure<=2?[2,5]:[2]);
+ if(histSlots.includes(S.i)){const hist=pool.filter(q=>q.y>0&&q.y<S.minY-1&&q.d<=3);
+  if(hist.length){const catN={};S.qs.forEach(q=>catN[q.cat]=(catN[q.cat]||0)+1);let hb=hist[0],hs=1e9;for(const q of hist){const sc=Math.abs(q.d-1.5)+(catN[q.cat]||0)*.5+Math.random()*.8;if(sc<hs){hs=sc;hb=q}}return {...hb,opts:shuffle(hb.opts)}}}
  let win=pool.filter(q=>!S.minY||q.y===0||q.y>=S.minY-1);
  if(!win.length)win=pool.slice().sort((a,b)=>(b.y||9999)-(a.y||9999)).slice(0,3);
  const catN={};S.qs.forEach(q=>catN[q.cat]=(catN[q.cat]||0)+1);
@@ -429,7 +433,7 @@ function openTenure(code){
  setTeamVars(document.body,code);
  $("tHead").innerHTML=badge(code)+`<div><div class="lab" style="color:#fff;opacity:.85">Your team</div><h2>${esc(t.full)}</h2></div>`;
  $("tenOpts").innerHTML=TENURE.map((x,i)=>`<button aria-pressed="false" data-i="${i}">${esc(x)}</button>`).join("");
- $("tenOpts").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.tenure=+b.dataset.i;$("tenOpts").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("startBtn").disabled=false;const y=windowStart(S.tenure);$("statNote").textContent=y?`Your questions will come from the ${y-1}-${String(y).slice(2)} season on. They start easy and get harder as you rack up points.`:`Your questions can come from any era of ${t.full} history. They start easy and get harder as you rack up points.`});
+ $("tenOpts").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.tenure=+b.dataset.i;$("tenOpts").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("startBtn").disabled=false;const y=windowStart(S.tenure);$("statNote").textContent=y?`Most of your questions will come from the ${y-1}-${String(y).slice(2)} season on, plus ${S.tenure<=2?"a couple of":"one"} ${t.full} history question${S.tenure<=2?"s":""} every fan should know. They start easy and get harder as you rack up points.`:`Your questions can come from any era of ${t.full} history. They start easy and get harder as you rack up points.`});
  $("fanName").value=ls.get("fc-name")||"";
  $("startBtn").disabled=true;$("statNote").textContent="";
  show("tenure");
