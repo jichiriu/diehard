@@ -1,0 +1,9 @@
+{
+  "name": "diehard",
+  "private": true,
+  "type": "module",
+  "description": "DIEHARD: how well do you really know your NBA team?",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
